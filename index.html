@@ -223,7 +223,7 @@ function vDash(){
  if(s.stockLow.length)brief+=' · วัตถุดิบใกล้หมด <b>'+s.stockLow.length+'</b> รายการ';
  if(s.taskOpen)brief+=' · งานที่ควรทำ <b>'+s.taskOpen+'</b> งาน';
  if(top)brief+=' · เมนูขายดีตอนนี้คือ <b>'+esc(top.name)+'</b> ('+top.n+' จาน) ลองดันเป็นเมนูแนะนำวันนี้';
- h+='<div class="card brief"><h2>☀️ '+(pro?'AI Owner Daily Brief (ขั้นสูง)':'Owner Daily Brief')+'</h2><p>'+brief+'</p><p style="margin:8px 0 0;font-size:11px;opacity:.85">* ข้อมูลใน demo เป็นข้อมูลสมมติ</p></div>';
+ h+='<div class="card brief"><h2>☀️ '+(pro?'AI Owner Daily Brief (ขั้นสูง)':'Owner Daily Brief')+' <span style="font-size:10px;font-weight:600;background:rgba(255,255,255,.22);padding:2px 8px;border-radius:20px">Demo AI · rule-based mock</span></h2><p>'+brief+'</p><p style="margin:8px 0 0;font-size:11px;opacity:.85">* ตัวอย่าง AI สำหรับ demo · ยังไม่เชื่อม LLM จริง · ข้อมูลทั้งหมดเป็นข้อมูลสมมติ</p></div>';
  // quick lists
  h+='<div class="grid g2">';
  h+='<div class="card"><div class="flexsb"><h3 class="mb0">⏳ บิลค้าง ('+s.openBills.length+')</h3>'+(has('billing')?'<button class="btn ghost sm" onclick="go(\'billing\')">ดูบิล</button>':'')+'</div>'+
@@ -269,11 +269,11 @@ function renderCart(){var el=document.getElementById('cart');if(!el)return;
  else h+=CART.items.map(function(it,i){return '<div class="cartline"><div class="qb"><button onclick="cartQty('+i+',-1)">−</button><b>'+it.qty+'</b><button onclick="cartQty('+i+',1)">+</button></div><div class="cn"><b>'+esc(it.name)+'</b> <span class="muted">'+baht(it.price)+'</span><input type="text" placeholder="โน้ต เช่น ไม่เผ็ด" value="'+esc(it.note)+'" oninput="cartNote('+i+',this.value)"></div><div class="num">'+baht(it.qty*it.price)+'</div></div>';}).join('');
  h+='<div style="margin-top:9px"><div class="tot"><span>รวม</span><span>'+baht(sub)+'</span></div>'+
    '<div class="tot"><span>ส่วนลด</span><span><input type="number" value="'+CART.discount+'" style="width:80px;padding:5px 8px;font-size:13px;text-align:right" onchange="cartSet(\'discount\',this.value)"></span></div>'+
-   '<div class="tot"><span>Service charge</span><span><input type="number" value="'+CART.service+'" style="width:80px;padding:5px 8px;font-size:13px;text-align:right" onchange="cartSet(\'service\',this.value)"></span></div>'+
+   '<div class="tot"><span>Service charge <span class="muted small">(ตั้งค่าได้ใน Settings)</span></span><span><input type="number" value="'+CART.service+'" style="width:80px;padding:5px 8px;font-size:13px;text-align:right" onchange="cartSet(\'service\',this.value)"></span></div>'+
    '<div class="tot big"><span>สุทธิ</span><span>'+baht(total)+'</span></div></div>';
  h+='<label>วิธีชำระ</label><select onchange="cartSet(\'pay\',this.value)">'+['เงินสด','โอน','QR','บัตร','อื่น ๆ'].map(function(p){return '<option'+(CART.pay===p?' selected':'')+'>'+p+'</option>';}).join('')+'</select>';
  // AI Bill Check (standard+)
- if(has('billcheck')&&CART.items.length){var chk=billCheck(sub);h+='<div class="aibox" style="margin:11px 0 0"><h3>🤖 AI Bill Check (ตรวจบิลก่อนปิด)</h3>'+chk.map(function(c){return '<div class="ai">• '+esc(c)+'</div>';}).join('')+'<div class="muted small" style="margin-top:5px">* ข้อเสนอช่วยขาย/ตรวจสอบ (mock rule-based) เจ้าของตัดสินใจขั้นสุดท้าย</div></div>';}
+ if(has('billcheck')&&CART.items.length){var chk=billCheck(sub);h+='<div class="aibox" style="margin:11px 0 0"><h3>🤖 AI Bill Check <span class="chip c-o" style="font-size:9.5px">Demo AI · rule-based mock</span></h3>'+chk.map(function(c){return '<div class="ai">• '+esc(c)+'</div>';}).join('')+'<div class="muted small" style="margin-top:5px">* ตัวอย่าง AI สำหรับ demo · ยังไม่เชื่อม LLM จริง · เจ้าของตัดสินใจขั้นสุดท้าย</div></div>';}
  h+='<button class="btn grn block" style="margin-top:10px" onclick="closeBill()">💵 รับชำระ / ปิดบิล</button>';
  el.innerHTML=h;
 }
@@ -323,7 +323,7 @@ function vOrders(){
 var BF='';
 function vBilling(){
  var h='<div class="flexsb"><h1 class="mb0">🧾 Billing / บิลเงินสด</h1>'+(has('export')?'<button class="btn ghost sm" onclick="exportBills()">⬇️ CSV</button>':'')+'</div><div class="sub2">'+DB.bills.length+' บิล</div>';
- h+='<div class="banner">บิลใน demo เป็นตัวอย่าง ยังไม่ใช่ใบกำกับภาษีเต็มรูปแบบ</div>';
+ h+='<div class="banner">บิลใน demo เป็นข้อมูลตัวอย่าง ยังไม่ใช่ใบกำกับภาษีเต็มรูปแบบ</div>';
  var views=['','เปิดบิล','รอชำระ','ชำระแล้ว','ยกเลิก'];
  h+='<div class="pills">'+views.map(function(v){return '<button class="'+(BF===v?'on':'')+'" onclick="BF=\''+v+'\';render()">'+(v||'ทั้งหมด')+'</button>';}).join('')+'</div>';
  var L=DB.bills.filter(function(b){return !BF||b.status===BF;});
@@ -340,7 +340,7 @@ function openBill(i){var b=DB.bills[i];if(!b)return;
   '<div class="rx2" style="font-weight:800;font-size:15px"><span>สุทธิ</span><span>'+baht(b.total)+'</span></div><hr><div class="rx2"><span>ชำระโดย</span><span>'+esc(b.pay)+'</span></div><div class="rx2"><span>ผู้รับเงิน</span><span>'+esc(b.cashier)+'</span></div>'+
   '<div class="ctr small muted" style="margin-top:8px">* ตัวอย่าง ไม่ใช่ใบกำกับภาษีเต็มรูปแบบ</div></div>';
  modal('<div class="flexsb"><h3 class="mb0">'+esc(b.id)+'</h3>'+chip(b.status,BST[b.status])+'</div>'+bv+
-  '<div class="toolbar"><button class="btn" onclick="window.print()">🖨️ พิมพ์/PDF</button>'+(b.status!=='ยกเลิก'?'<button class="btn danger" onclick="cancelBill('+i+')">ยกเลิกบิล</button>':'')+'<button class="btn ghost" onclick="closeM()">ปิด</button></div>');
+  '<div class="toolbar"><button class="btn" onclick="window.print()">🖨️ พิมพ์บิล / Print View</button>'+(b.status!=='ยกเลิก'?'<button class="btn danger" onclick="cancelBill('+i+')">ยกเลิกบิล</button>':'')+'<button class="btn ghost" onclick="closeM()">ปิด</button></div>');
 }
 function cancelBill(i){var b=DB.bills[i];modal('<h3>ยืนยันยกเลิกบิล</h3><p class="small" style="color:#57534e;margin:8px 0">ยกเลิกบิล <b>'+esc(b.id)+'</b> ยอด '+baht(b.total)+'? (ใน demo เป็นข้อมูลสมมติ)</p><div class="toolbar"><button class="btn danger" onclick="doCancelBill('+i+')">ยกเลิกบิล</button><button class="btn ghost" onclick="openBill('+i+')">กลับ</button></div>');}
 function doCancelBill(i){DB.bills[i].status='ยกเลิก';save(DB);logAudit('ยกเลิกบิล',DB.bills[i].id);closeM();toast('ยกเลิกบิลแล้ว');render();}
@@ -372,6 +372,7 @@ function vFollow(){var h='<h1>📦 Order Follow-up</h1><div class="sub2">'+DB.fo
 var STF='';
 function vStock(){var by={};DB.stock.forEach(function(s){by[s.status]=(by[s.status]||0)+1;});
  var h='<h1>📦 Stock Lite</h1><div class="sub2">'+DB.stock.length+' รายการ · เน้น "ของใกล้หมด / ต้องซื้อวันนี้" (ไม่ใช่ ERP เต็ม)</div>';
+ h+='<div class="warnbar">📦 <b>Stock Lite เป็นข้อมูลตัวอย่าง ยังไม่ตัดสต็อกตามสูตรอาหารจริง</b> (การตัดสต็อกอัตโนมัติตามสูตรเป็นเฟสถัดไป)</div>';
  h+='<div class="pills"><button class="'+(STF===''?'on':'')+'" onclick="STF=\'\';render()">ทั้งหมด</button>'+['ต้องซื้อวันนี้','ใกล้หมด','หมด','พอ'].map(function(s){return '<button class="'+(STF===s?'on':'')+'" onclick="STF=\''+s+'\';render()">'+s+' ('+(by[s]||0)+')</button>';}).join('')+'</div>';
  var L=DB.stock.filter(function(s){return !STF||s.status===STF;});
  var rows=L.map(function(s){var i=DB.stock.indexOf(s);return '<tr><td><b>'+esc(s.name)+'</b><div class="muted small">'+esc(s.cat)+'</div></td><td class="num">'+s.qty+' '+esc(s.unit)+'</td><td>'+chip(s.status,SST[s.status])+'</td><td class="small">'+esc(s.supplier)+'</td></tr>';}).join('');
@@ -430,7 +431,7 @@ var COACH=[
 ];
 var CHATQ='';
 function vCoach(){
- var h='<h1>🧑‍🍳 AI Staff Coach</h1><div class="sub2">ผู้ช่วยพนักงาน — ถามขั้นตอนการทำงานได้ (mock)</div>';
+ var h='<h1>🧑‍🍳 AI Staff Coach <span class="chip c-o" style="font-size:10px">Demo AI · rule-based mock</span></h1><div class="sub2">ผู้ช่วยพนักงาน — ถามขั้นตอนการทำงานได้ · <b>ตัวอย่าง AI สำหรับ demo ยังไม่เชื่อม LLM จริง</b></div>';
  h+='<div class="aibox"><div class="search"><span class="ic">💬</span><input placeholder="พิมพ์คำถาม เช่น ออกบิล, ปิดร้าน, จองโต๊ะ แล้วกด Enter" value="'+esc(CHATQ)+'" onkeydown="if(event.key===\'Enter\'){CHATQ=this.value;render();}"></div>';
  if(CHATQ){var q=CHATQ.toLowerCase();var hit=COACH.filter(function(c){return (c.q+' '+c.a).toLowerCase().indexOf(q)>=0;})[0]||KB.filter(function(k){return (k.q+' '+k.a).toLowerCase().indexOf(q)>=0;})[0];
   h+='<div style="margin-top:10px"><div class="q" style="font-weight:700">❓ '+esc(CHATQ)+'</div><div class="a" style="margin-top:6px">'+(hit?'🤖 '+esc(hit.a):'🤖 ยังไม่มีคำตอบสำเร็จรูป — ลองคำว่า: ออกบิล / ปิดร้าน / จองโต๊ะ / เมนูหมด หรือดูใน Knowledge Base')+'</div></div>';}
@@ -456,10 +457,10 @@ function vAudit(){
  h+='<div class="card"><h3>⚙️ Settings (ตัวอย่าง)</h3>'+
   '<div class="rx2"><span>ชื่อร้าน</span><b>ร้านตัวอย่าง Restaurant OS</b></div>'+
   '<div class="rx2"><span>แพ็กเกจปัจจุบัน</span><b>'+plan().toUpperCase()+'</b></div>'+
-  '<div class="rx2"><span>Service charge</span><b>0% (ตัวอย่าง)</b></div>'+
+  '<div class="rx2"><span>Service charge (ตัวอย่าง)</span><b>'+['0%','10%'].join(' / ')+'</b></div>'+
   '<div class="rx2"><span>วิธีชำระเงิน</span><b>เงินสด · โอน · QR · บัตร</b></div>'+
   '<div class="rx2"><span>Role view</span><b>เจ้าของ / แคชเชียร์ / ครัว (mock)</b></div>'+
-  '<div class="muted small" style="margin-top:7px">* ตั้งค่าจริงปรับได้เมื่อเชื่อมระบบเฟสถัดไป</div></div>';
+  '<div class="disc" style="margin:9px 0 0">🔐 <b>Demo นี้ยังไม่มี login/role จริง</b> — ระบบ production ต้องมีการแยกสิทธิ์ เจ้าของ / แคชเชียร์ / ครัว · ตั้งค่า service charge/ภาษีจริงปรับได้เมื่อเชื่อมระบบเฟสถัดไป</div></div>';
  h+='<div class="card"><h3>Audit Log (mock) — ล่าสุด '+Math.min(DB.audit.length,25)+'</h3><div class="tablecard stable scrollx"><table><thead><tr><th>เวลา</th><th>การกระทำ</th><th>เป้าหมาย</th><th>โดย</th></tr></thead><tbody>'+
   DB.audit.slice(0,25).map(function(a){return '<tr><td class="small">'+fmtD(a.off)+' '+esc(a.time)+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.target)+'</td><td class="small">'+esc(a.by)+'</td></tr>';}).join('')+'</tbody></table></div>'+
   '<div class="cards">'+DB.audit.slice(0,25).map(function(a){return '<div class="itemcard"><div class="top"><span><b>'+esc(a.action)+'</b></span><span class="muted small">'+fmtD(a.off)+' '+esc(a.time)+'</span></div><div class="meta">'+esc(a.target)+' · '+esc(a.by)+'</div></div>';}).join('')+'</div></div>';
