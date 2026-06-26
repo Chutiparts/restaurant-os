@@ -34,14 +34,16 @@ body{margin:0;font-family:"Noto Sans Thai",-apple-system,BlinkMacSystemFont,"Seg
 .nav button:hover{background:#faf6f0}.nav button.on{background:var(--accbg);color:var(--pri2);font-weight:700}
 .nav .ic{font-size:14px;width:18px;text-align:center}
 .demoflag{margin-top:12px;padding:8px 9px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;font-size:9.5px;color:#9a3412;line-height:1.55}
-.main{flex:1;min-width:0;padding:18px 20px 60px;max-width:1240px}
+.main{flex:1;min-width:0;padding:0 0 60px;max-width:1240px}
+.main>#main{padding:14px 20px}
+.topdisc{position:sticky;top:0;z-index:25;background:linear-gradient(90deg,#fde68a,#fdba74);border-bottom:2px solid #f59e0b;color:#7c2d12;font-weight:700;font-size:12px;padding:9px 20px;text-align:center;box-shadow:0 2px 6px rgba(245,158,11,.25)}
 h1{font-size:20px;margin:6px 0 2px}h2{font-size:16px;margin:14px 0 8px}h3{font-size:14px;margin:0 0 4px}
 .sub2{color:var(--mut);font-size:12.5px;margin:0 0 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;margin:11px 0;box-shadow:0 1px 3px rgba(28,20,16,.05)}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:13px 0}
 .kc{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 14px;box-shadow:0 1px 3px rgba(28,20,16,.05);transition:.15s}
 .kc:hover{box-shadow:0 6px 16px rgba(28,20,16,.1);transform:translateY(-2px)}
-.kctop{display:flex;align-items:center;gap:7px}.kcic{font-size:16px}
+.kctop{display:flex;align-items:center;gap:9px}.kcic{font-size:22px;line-height:1}
 .kc .n{font-size:clamp(26px,3vw,32px);font-weight:800;line-height:1.05;letter-spacing:-.5px}
 .kc .l{font-size:11.5px;color:var(--mut);margin-top:3px}
 .kc.b .n{color:var(--b)}.kc.v .n{color:var(--v)}.kc.y .n{color:var(--y)}.kc.g .n{color:var(--g)}.kc.r .n{color:var(--r)}.kc.o .n{color:var(--pri)}
@@ -117,7 +119,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri)}
 .muted{color:var(--mut)}.small{font-size:12px}.center{text-align:center}.mb0{margin:0}
 @media print{.side,.mtop,.scrim,.btn,.toolbar,.pills{display:none!important}.main{max-width:100%!important;padding:0!important}.card{box-shadow:none!important;border:0}}
 @media(max-width:900px){
- .mtop{display:flex}.main{padding:14px 13px 70px;max-width:100%}
+ .mtop{display:flex}.main{padding:0 0 70px;max-width:100%}.main>#main{padding:14px 13px}.topdisc{top:43px}
  .side{position:fixed;left:0;top:0;bottom:0;height:100vh;z-index:50;transform:translateX(-100%);transition:.2s}
  body.navopen .side{transform:none}
  body.navopen .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
@@ -136,7 +138,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri)}
   <nav class="nav" id="nav"></nav>
   <div class="demoflag">⚠️ <b>เดโม · ข้อมูลสมมติทั้งหมด</b><br>POS Lite + Restaurant OpsBrief · ยังไม่เชื่อม payment/delivery/hardware จริง · ไม่ใช่บัญชี/ใบกำกับภาษีเต็มรูปแบบ</div>
  </aside>
- <main class="main" id="main"></main>
+ <main class="main"><div class="topdisc">⚠️ <b>Demo · ข้อมูลสมมติทั้งหมด</b> · ยังไม่เชื่อม payment / delivery / hardware จริง · ไม่ใช่บัญชี/ใบกำกับภาษีเต็มรูปแบบ</div><div id="main"></div></main>
 </div>
 <div id="modalRoot"></div>
 <div class="toast" id="toast"></div>
@@ -210,7 +212,7 @@ function topMenu(){var c={};DB.bills.forEach(function(b){if(b.status==='ชำ�
 /* ===== DASHBOARD ===== */
 function vDash(){
  var s=sum();var dstr='',tstr='';try{dstr=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});tstr=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});}catch(e){}
- var h='<h1>📊 ภาพรวมร้านวันนี้</h1><div class="sub2">'+dstr+' (วันที่จริงตามเครื่อง) · แพ็ก '+plan().toUpperCase()+' · อัปเดตล่าสุด '+tstr+' น. <button class="btn soft sm" onclick="render()">↻ รีเฟรช</button></div>';
+ var h='<h1>📊 ภาพรวมร้านวันนี้</h1><div class="sub2"><b style="color:var(--ink);font-size:13.5px">📅 '+dstr+'</b> (วันที่จริงตามเครื่อง) · แพ็ก <b>'+plan().toUpperCase()+'</b> · อัปเดตล่าสุด <b>'+tstr+' น.</b> <button class="btn soft sm" onclick="render()">↻ รีเฟรช</button></div>';
  h+='<div class="warnbar">🍽️ <b>เดโม · ข้อมูลสมมติ</b> — ยอดขาย/บิล/ราคาเป็นตัวอย่าง · ยังไม่เชื่อม payment/delivery/hardware จริง</div>';
  h+='<div class="kgrid">'+
   kc(baht(s.salesToday),'ยอดขายวันนี้ (ตัวอย่าง)','o','💰')+kc(s.todayBills,'บิลวันนี้','b','🧾')+kc(s.openBills.length,'บิลค้าง','y','⏳')+
@@ -223,15 +225,15 @@ function vDash(){
  if(s.stockLow.length)brief+=' · วัตถุดิบใกล้หมด <b>'+s.stockLow.length+'</b> รายการ';
  if(s.taskOpen)brief+=' · งานที่ควรทำ <b>'+s.taskOpen+'</b> งาน';
  if(top)brief+=' · เมนูขายดีตอนนี้คือ <b>'+esc(top.name)+'</b> ('+top.n+' จาน) ลองดันเป็นเมนูแนะนำวันนี้';
- h+='<div class="card brief"><h2>☀️ '+(pro?'AI Owner Daily Brief (ขั้นสูง)':'Owner Daily Brief')+' <span style="font-size:10px;font-weight:600;background:rgba(255,255,255,.22);padding:2px 8px;border-radius:20px">Demo AI · rule-based mock</span></h2><p>'+brief+'</p><p style="margin:8px 0 0;font-size:11px;opacity:.85">* ตัวอย่าง AI สำหรับ demo · ยังไม่เชื่อม LLM จริง · ข้อมูลทั้งหมดเป็นข้อมูลสมมติ</p></div>';
+ h+='<div class="card brief"><div class="flexsb" style="align-items:flex-start"><h2 style="flex:1">☀️ '+(pro?'AI Owner Daily Brief (ขั้นสูง)':'Owner Daily Brief')+' <span style="font-size:10px;font-weight:600;background:rgba(255,255,255,.22);padding:2px 8px;border-radius:20px">Demo AI · rule-based mock</span></h2><button onclick="render()" style="background:rgba(255,255,255,.22);border:0;color:#fff;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">↻ รีเฟรช</button></div><p>'+brief+'</p><p style="margin:8px 0 0;font-size:11px;opacity:.85">* ตัวอย่าง AI สำหรับ demo · ยังไม่เชื่อม LLM จริง · ข้อมูลทั้งหมดเป็นข้อมูลสมมติ</p></div>';
  // quick lists
  h+='<div class="grid g2">';
  h+='<div class="card"><div class="flexsb"><h3 class="mb0">⏳ บิลค้าง ('+s.openBills.length+')</h3>'+(has('billing')?'<button class="btn ghost sm" onclick="go(\'billing\')">ดูบิล</button>':'')+'</div>'+
-   (s.openBills.length?s.openBills.slice(0,5).map(function(b){return '<div class="rx2"><span><b>'+esc(b.id)+'</b> · '+esc(b.table)+'</span><span>'+baht(b.total)+' '+chip(b.status,BST[b.status])+'</span></div>';}).join(''):'<div class="muted small" style="margin-top:8px">— ไม่มี —</div>')+'</div>';
+   (s.openBills.length?s.openBills.slice(0,5).map(function(b){var bi=DB.bills.indexOf(b);return '<div class="rx2" style="align-items:center"><span><b>'+esc(b.id)+'</b> · '+esc(b.table)+' · '+baht(b.total)+' '+chip(b.status,BST[b.status])+'</span><button class="btn ghost sm" onclick="openBill('+bi+')">เปิด / พิมพ์</button></div>';}).join(''):'<div class="muted small" style="margin-top:8px">— ไม่มี —</div>')+'</div>';
  h+='<div class="card"><div class="flexsb"><h3 class="mb0">📦 วัตถุดิบใกล้หมด ('+s.stockLow.length+')</h3>'+(has('stock')?'<button class="btn ghost sm" onclick="go(\'stock\')">ดูสต็อก</button>':'')+'</div>'+
    (s.stockLow.length?s.stockLow.slice(0,5).map(function(x){return '<div class="rx2"><span><b>'+esc(x.name)+'</b> · '+esc(x.cat)+'</span>'+chip(x.status,SST[x.status])+'</div>';}).join(''):'<div class="muted small" style="margin-top:8px">— พอ —</div>')+'</div>';
  h+='</div>';
- h+='<div class="toolbar">'+(has('pos')?'<button class="btn" onclick="go(\'pos\')">🧾 เปิดบิล (POS)</button>':'')+(has('tables')?'<button class="btn ghost" onclick="go(\'tables\')">🪑 โต๊ะ</button>':'')+'<button class="btn soft sm" onclick="resetData()">↺ โหลดเดโมตั้งต้น</button></div>';
+ h+='<div class="toolbar" style="gap:11px;margin-top:14px">'+(has('pos')?'<button class="btn" style="font-size:15px;min-height:52px;padding:0 22px" onclick="go(\'pos\')">➕ เปิดบิล (POS)</button>':'')+(has('tables')?'<button class="btn ghost" style="font-size:15px;min-height:52px;padding:0 22px" onclick="go(\'tables\')">🪑 โต๊ะ</button>':'')+(has('menu')?'<button class="btn ghost" style="font-size:15px;min-height:52px;padding:0 22px" onclick="go(\'menu\')">📖 เมนู</button>':'')+'<button class="btn soft sm" onclick="resetData()">↺ โหลดเดโมตั้งต้น</button></div>';
  h+=DISC;
  return h;
 }
